@@ -1,0 +1,21 @@
+Lean upstream-bridge template, part of the mining-science-erdos-swarm repository.
+
+This folder is licensed under the Apache License, Version 2.0 (see LICENSE), unlike the rest of the
+repository (MIT for code, CC BY 4.0 for docs). The reason: files made from this template import and
+restate declarations and definitions of google-deepmind/formal-conjectures, which is licensed under
+Apache-2.0. Keep this NOTICE and the LICENSE with any file you make from the template, and add the
+attribution below.
+
+This product includes or restates material from formal-conjectures
+(https://github.com/google-deepmind/formal-conjectures), Copyright the Formal Conjectures authors,
+licensed under the Apache License, Version 2.0.
+
+This project adapts Lean files from Carlos Ibáñez Sánchez, Casibus Perplexis,
+Clique transversals from order 71 in K₄-free graphs, v4.0.0, Apache 2.0
+for the code. Copyright 2026 Carlos Ibáñez Sánchez to the extent rights
+subsist. Source archive Casibus_Erdos_151_Codigo_v4.zip, DOI
+10.5281/zenodo.25332928. Changes include module paths, Lean version,
+removal of unused material and diagnostic commands, parametrized size
+bounds, new induction steps and size choices, and Mathlib comparison.
+Core/Defs.lean is an extract with narrower imports. Core/Clique.lean
+retains its upstream header. The graph6 data are credited to M. Kolodyazhny.

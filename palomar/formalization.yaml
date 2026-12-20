@@ -1,0 +1,163 @@
+# Metadata draft for formal-proof registries such as Palomar.
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Prepared for human review; do not submit automatically.
+version: "v0.4"
+
+project:
+  name: "Conditional Cap-15 and Cap-16 Clique-Transversal Bounds for K₄-Free Graphs (Erdős Problem #151)"
+  description: >-
+    Lean 4 kernel-verified conditional partial results on Erdős Problem #151 for
+    finite simple K₄-free graphs G on n vertices: τ(G) ≤ n − min(H(n), 15) for
+    n ≥ 85 (and τ(G) ≤ n − 15 for n ≥ 87 assuming R(3,15) ≤ 87), and
+    τ(G) ≤ n − min(H(n), 16) for n ≥ 97 (and τ(G) ≤ n − 16 for n ≥ 98 assuming
+    R(3,16) ≤ 98), with every numerical Ramsey upper bound passed explicitly as a
+    Prop hypothesis (no custom axioms, zero sorry/admit/native_decide). Extends
+    the order-71 / cap-14 Lean 4 library of Carlos Ibáñez Sánchez (Casibus
+    Perplexis, v4.0.0, Apache-2.0, doi:10.5281/zenodo.25332928) and connects to
+    the clique transversal and H(n) definitions from
+    google-deepmind/formal-conjectures (commit
+    ecc6eb8fff91580c0a16ad135adae1d1323b2c35, Apache-2.0). The restricted transfer
+    theorem OrderBounds.transfer carries the explicit ceiling guard
+    (85 ≤ n ∧ Erdos151.H n ≤ 15) ∨ (97 ≤ n ∧ Erdos151.H n ≤ 16), whose
+    non-emptiness is not formalized in-repo. Order 70 and the full Erdős #151
+    conjecture remain open.
+  authors:
+    - "Roland Toth"
+  responsible_maintainers:
+    - "Roland Toth"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35", "05C55", "05C69", "68V20"]
+
+sources:
+  - title: "Erdős Problem #151"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/151"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+  - title: "Formal Conjectures: ErdosProblems/151.lean and CliqueTransversal.lean"
+    contributors:
+      - name: "The Formal Conjectures Authors"
+        role: "formal-statement-author"
+    type: "other"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/ecc6eb8fff91580c0a16ad135adae1d1323b2c35/FormalConjectures/ErdosProblems/151.lean"
+    relationship: "other"
+    license: "Apache-2.0"
+    note: >-
+      Core/Clique.lean preserves the upstream clique transversal module and
+      Core/Defs.lean extracts Erdos151.H at commit
+      ecc6eb8fff91580c0a16ad135adae1d1323b2c35. Only the definitions are
+      imported, not the conjecture or a full upstream proof.
+  - title: "Clique transversals from order 71 in K₄-free graphs"
+    contributors:
+      - name: "Carlos Ibáñez Sánchez"
+        role: "author"
+    type: "other"
+    location: "https://doi.org/10.5281/zenodo.25332928"
+    relationship: "other"
+    license: "Apache-2.0"
+    note: >-
+      Casibus Perplexis v4.0.0 (source archive Casibus_Erdos_151_Codigo_v4.zip,
+      repository https://github.com/Ovidio1988/Erdos-151-Clique-Transversals),
+      proving the order-71 / cap-14 bound for K₄-free graphs. Adapted under
+      Apache-2.0 with parametrized degree/order bounds, new two-vertex descent
+      steps, cap-15 and cap-16 assemblies, and Mathlib/FormalConjectures
+      comparison modules.
+  - title: "Ramsey Graph Repository record 3-15-73-1"
+    contributors:
+      - name: "M. Kolodyazhny"
+        role: "author"
+    type: "other"
+    location: "https://www.ramseygraphs.org/graph/3-15-73-1/graph6.g6"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Included as graph.g6 solely for the standalone Python sanity checkers
+      check.py and crosscheck.py (not an input or premise to Lean).
+
+status:
+  scope: >-
+    Conditional partial results for finite simple K₄-free graphs G on n vertices:
+    (1) τ(G) ≤ n − min(H(n), 15) for n ≥ 85 under explicit Ramsey hypotheses
+    R(3,5) ≤ 14, R(3,7) ≤ 23, R(3,9) ≤ 36, R(3,11) ≤ 50 (and τ(G) ≤ n − 15 for
+    n ≥ 87 if also R(3,15) ≤ 87); (2) τ(G) ≤ n − min(H(n), 16) for n ≥ 97 under
+    explicit Ramsey hypotheses R(3,6) ≤ 18, R(3,8) ≤ 28, R(3,10) ≤ 42,
+    R(3,12) ≤ 59 (and τ(G) ≤ n − 16 for n ≥ 98 if also R(3,16) ≤ 98).
+    OrderBounds.transfer derives τ(G) ≤ n − H(n) only under the explicit ceiling
+    guard (85 ≤ n ∧ Erdos151.H n ≤ 15) ∨ (97 ≤ n ∧ Erdos151.H n ≤ 16), whose
+    non-emptiness is not formalized in-repo. Order 70 and the full Erdős #151
+    conjecture remain open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Codex", "Gemini"]
+      tool_setup: >-
+        Lean 4 formalization extending the Apache-2.0 order-71 / cap-14 library
+        with Codex; independent blind mathematical review and Lean statement
+        audit; mechanical verification via lake build, leanchecker kernel replay
+        across all 57 modules, out-of-band axiom audit across 23 declarations
+        (tools/lean_gate.py and tools/lean/GateAudit.lean), 4/4 negative
+        proof-sensitivity mutation controls (negative.py), and two independent
+        Python consistency checkers (check.py, crosscheck.py).
+  notes: >-
+    Reviewed and authorized for publication by Roland Toth (GitHub: rolottr).
+
+fidelity:
+  divergences: >-
+    Partial conditional transfer rather than a full proof of the upstream
+    Erdős #151 conjecture. All numerical Ramsey upper bounds are explicit Prop
+    hypotheses in the theorem types (Comparison.Ramsey n k). OrderBounds.transfer
+    additionally requires the ceiling guard
+    (85 ≤ n ∧ Erdos151.H n ≤ 15) ∨ (97 ≤ n ∧ Erdos151.H n ≤ 16), whose
+    inhabitation is not certified in Lean.
+
+review:
+  status: "reviewed"
+  reviewers: ["Blind mathematical review", "Blind Lean statement audit", "Roland Toth"]
+  notes: >-
+    Independent adversarial blind mathematical review (no objection found) and
+    Lean 4 statement fidelity audit (pass, 0 fatal errors), plus full
+    leanchecker kernel replay across 57 modules, 23-theorem out-of-band axiom
+    audit, 4/4 negative mutation controls, and dual independent Python checks.
+
+alignment:
+  namespace: "OrderBounds"
+  statements:
+    - source: "Cap-15 bound τ(G) ≤ n − min(H(n), 15) for K₄-free graphs on n ≥ 85 vertices under R(3,5) ≤ 14, R(3,7) ≤ 23, R(3,9) ≤ 36, R(3,11) ≤ 50"
+      lean: "OrderBounds.fifteen"
+      module: "Core.UpstreamCheck"
+      status: "proved"
+    - source: "Cap-16 bound τ(G) ≤ n − min(H(n), 16) for K₄-free graphs on n ≥ 97 vertices under R(3,6) ≤ 18, R(3,8) ≤ 28, R(3,10) ≤ 42, R(3,12) ≤ 59"
+      lean: "OrderBounds.sixteen"
+      module: "Core.UpstreamCheck"
+      status: "proved"
+    - source: "Explicit guarantee τ(G) ≤ n − 15 for K₄-free graphs on n ≥ 87 vertices when additionally R(3,15) ≤ 87"
+      lean: "OrderBounds.guaranteeFifteen"
+      module: "Core.UpstreamCheck"
+      status: "proved"
+    - source: "Explicit guarantee τ(G) ≤ n − 16 for K₄-free graphs on n ≥ 98 vertices when additionally R(3,16) ≤ 98"
+      lean: "OrderBounds.guaranteeSixteen"
+      module: "Core.UpstreamCheck"
+      status: "proved"
+    - source: "Restricted transfer τ(G) ≤ n − H(n) under explicit ceiling guard (85 ≤ n ∧ H(n) ≤ 15) ∨ (97 ≤ n ∧ H(n) ≤ 16)"
+      lean: "OrderBounds.transfer"
+      module: "Core.UpstreamCheck"
+      status: "proved"
+    - source: "Equivalence between Comparison.Ramsey n k (exact-size independent set) and Th14.Guarantee n k"
+      lean: "Comparison.ramsey_iff"
+      module: "Core.Compare"
+      status: "proved"
+    - source: "Equality of FormalConjectures Erdos151.H n and internal Th14.H n"
+      lean: "Comparison.H_eq"
+      module: "Core.Compare"
+      status: "proved"
+    - source: "Free-set / clique-transversal complement duality for K₄-free graphs"
+      lean: "Comparison.complement"
+      module: "Core.Compare"
+      status: "proved"

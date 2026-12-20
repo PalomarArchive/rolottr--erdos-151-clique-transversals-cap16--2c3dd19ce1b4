@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Conditional Cap-15 and Cap-16 Clique-Transversal Bounds for K₄-Free Graphs (Erdős Problem #151)"
+type: software
+version: "0.1.0"
+date-released: "2026-12-20"
+license: "Apache-2.0"
+repository-code: "https://github.com/rolottr/erdos-151-clique-transversals-cap16"
+authors:
+  - given-names: "Roland"
+    family-names: "Toth"
+    alias: "rolottr"
+abstract: >-
+  Lean 4 kernel-verified conditional clique-transversal bounds for finite simple
+  K₄-free graphs toward Erdős Problem #151: τ(G) ≤ n − min(H(n), 15) for n ≥ 85
+  (and τ(G) ≤ n − 15 for n ≥ 87 under R(3,15) ≤ 87), and τ(G) ≤ n − min(H(n), 16)
+  for n ≥ 97 (and τ(G) ≤ n − 16 for n ≥ 98 under R(3,16) ≤ 98), with all numerical
+  Ramsey upper bounds carried explicitly as Prop hypotheses (zero custom axioms).
+  Extends the order-71 / cap-14 Lean 4 library of Carlos Ibáñez Sánchez (Casibus
+  Perplexis, v4.0.0, Apache-2.0, doi:10.5281/zenodo.25332928) and uses definitions
+  from google-deepmind/formal-conjectures (Apache-2.0). Order 70 and the full
+  Erdős Problem #151 conjecture remain open.
+keywords:
+  - Erdős problems
+  - Erdős #151
+  - clique transversal
+  - K4-free graphs
+  - Ramsey numbers
+  - graph theory
+  - Lean 4
+references:
+  - type: software
+    title: "Clique transversals from order 71 in K₄-free graphs"
+    authors:
+      - given-names: "Carlos"
+        family-names: "Ibáñez Sánchez"
+    version: "4.0.0"
+    year: 2026
+    doi: "10.5281/zenodo.25332928"
+    repository-code: "https://github.com/Ovidio1988/Erdos-151-Clique-Transversals"
+  - type: software
+    title: "Formal Conjectures"
+    authors:
+      - name: "The Formal Conjectures Authors"
+    year: 2026
+    repository-code: "https://github.com/google-deepmind/formal-conjectures"
