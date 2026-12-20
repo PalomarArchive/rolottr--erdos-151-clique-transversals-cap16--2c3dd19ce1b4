@@ -1,3 +1,5 @@
+module
+
 /-
 Out-of-band audit for tools/lean_gate.py. Run by the gate as
 
@@ -22,7 +24,10 @@ Output lines (tab-separated, each starting with the --nonce the gate chose for t
 printing to the same stream can pass for the audit): AXIOMS name a,b,c | KIND name kind | UNKNOWN name |
 BRIDGE OK thm target module | BRIDGE FAIL reason | USES thm yes|no. Exit 0 if the audit ran, 1 if something was unknown.
 -/
-import Lean
+public import Lean
+
+@[expose] public section
+
 open Lean
 
 partial def walk (env : Environment) (c : Name) : StateM (NameSet × NameSet) Unit := do

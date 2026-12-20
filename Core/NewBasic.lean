@@ -1,5 +1,10 @@
+module
+
 -- Adapted from the Apache-2.0 order-71 library. See NOTICE.
-import Std
+public import Std
+
+@[expose] public section
+
 namespace Th14
 variable {numV : Nat}
 noncomputable def card (P : (Fin numV → Prop)) : Nat := by

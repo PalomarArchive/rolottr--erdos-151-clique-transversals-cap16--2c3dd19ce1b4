@@ -1,5 +1,10 @@
+module
+
 -- Adapted from the Apache-2.0 order-71 library. See NOTICE.
-import Core.AltDefs
+public import Core.AltDefs
+
+@[expose] public section
+
 namespace Th14
 namespace Alt
 variable {n : Nat} {g f L : Graph n} {v a b c d : Fin n}

@@ -1,6 +1,10 @@
+module
+
 -- Adapted from the Apache-2.0 order-71 library. See NOTICE.
-import Core.NewCharge
-import Core.NewColor
+public import Core.NewCharge
+public import Core.NewColor
+
+@[expose] public section
 
 namespace Th14
 variable {numV : Nat}
@@ -95,10 +99,10 @@ theorem countRank {α β : Type} [DecidableEq α] (e : List α) (rows : List β)
       exact Nat.le.step (ih e nd L lin zero)
 
 
-private def pairs : List ((Fin numV) × (Fin numV)) :=
+def pairs : List ((Fin numV) × (Fin numV)) :=
   (List.finRange numV).flatMap fun x => (List.finRange numV).map fun y => (x,y)
 
-private def triples : List ((Fin numV) × (Fin numV) × (Fin numV)) :=
+def triples : List ((Fin numV) × (Fin numV) × (Fin numV)) :=
   (List.finRange numV).flatMap fun x =>
     (List.finRange numV).flatMap fun y => (List.finRange numV).map fun z => (x,y,z)
 

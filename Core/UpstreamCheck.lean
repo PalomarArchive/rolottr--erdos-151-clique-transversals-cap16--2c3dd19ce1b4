@@ -1,9 +1,13 @@
+module
+
 /-
 Restricted transfer following the upstream-bridge template (see NOTICE).
 Only the definitions are imported, not the conjecture or its proof.
 -/
-import Core.Compare
-import Core.Boost
+public import Core.Compare
+public import Core.Boost
+
+@[expose] public section
 
 namespace OrderBounds
 open Comparison SimpleGraph

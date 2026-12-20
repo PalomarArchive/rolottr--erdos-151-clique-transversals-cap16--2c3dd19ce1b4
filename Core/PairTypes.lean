@@ -1,7 +1,12 @@
+module
+
 -- Adapted from the Apache-2.0 order-71 library. See NOTICE.
-import Core.Conclusion
-import Core.Criteria
-import Core.MarkLabels
+public import Core.Conclusion
+public import Core.Criteria
+public import Core.MarkLabels
+
+@[expose] public section
+
 namespace Th14.Stage71
 variable {n : Nat}
 def nb (g : Graph n) (U : SetV n) (x : Fin n) : SetV n := fun i => U i ∧ g x i

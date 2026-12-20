@@ -1,5 +1,9 @@
+module
+
 -- Adapted from the Apache-2.0 order-71 library. See NOTICE.
-import Core.PairTypes
+public import Core.PairTypes
+
+@[expose] public section
 
 /-!
 Generic extraction of two adjacent unmarked vertices in a minimal

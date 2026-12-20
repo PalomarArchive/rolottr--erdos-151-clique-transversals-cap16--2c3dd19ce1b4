@@ -1,5 +1,9 @@
+module
+
 -- Adapted from the Apache-2.0 order-71 library. See NOTICE.
-import Core.AltDefs
+public import Core.AltDefs
+
+@[expose] public section
 
 namespace Th14
 variable {n : Nat}
@@ -10,7 +14,7 @@ def In3 (t : Fin n × Fin n × Fin n) (x : Fin n) : Prop :=
 def skipped (v a b c d : Fin n) (t : Fin n × Fin n × Fin n) : Prop :=
   In3 t v ∧ (In3 t a ∨ In3 t c) ∧ (In3 t b ∨ In3 t d)
 
-noncomputable def kept (L : Graph n) (v a b c d : Fin n) :=
+noncomputable def kept (L : Graph n) (v a b c d : Fin n) : List (Fin n × Fin n × Fin n) :=
   by
     classical
     exact (triangles L).filter fun t => decide (¬skipped v a b c d t)

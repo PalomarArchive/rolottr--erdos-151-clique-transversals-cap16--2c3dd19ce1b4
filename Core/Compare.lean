@@ -1,5 +1,9 @@
-import Core.Defs
-import Core.Range
+module
+
+public import Core.Defs
+public import Core.Range
+
+@[expose] public section
 
 namespace Comparison
 open Th14 SimpleGraph

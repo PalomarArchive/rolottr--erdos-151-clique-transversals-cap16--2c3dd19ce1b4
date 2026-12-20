@@ -1,5 +1,10 @@
+module
+
 -- Adapted from the Apache-2.0 order-71 library. See NOTICE.
-import Core.CoverTypes
+public import Core.CoverTypes
+
+@[expose] public section
+
 /-!
 Bipartition and local covering bounds for the marked blocks on at most
 four vertices. A single block contributes at most two to the sum of

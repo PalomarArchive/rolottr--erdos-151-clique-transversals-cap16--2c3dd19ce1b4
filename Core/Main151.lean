@@ -1,15 +1,19 @@
+module
+
 -- Adapted from the Apache-2.0 order-71 library. See NOTICE.
-import Core.Ramsey
-import Core.Statement
-import Core.Assembly
-import Core.Leaf
-import Core.Triple
-import Core.AltExtract
-import Core.AltRank
-import Core.AltSquare
-import Core.AltEight
-import Core.AltCut
-import Core.AltGap
+public import Core.Ramsey
+public import Core.Statement
+public import Core.Assembly
+public import Core.Leaf
+public import Core.Triple
+public import Core.AltExtract
+public import Core.AltRank
+public import Core.AltSquare
+public import Core.AltEight
+public import Core.AltCut
+public import Core.AltGap
+
+@[expose] public section
 
 namespace Th14
 variable {n : Nat}

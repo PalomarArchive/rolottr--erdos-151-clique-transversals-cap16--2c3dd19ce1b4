@@ -1,5 +1,10 @@
+module
+
 -- Adapted from the Apache-2.0 order-71 library. See NOTICE.
-import Core.Shared
+public import Core.Shared
+
+@[expose] public section
+
 namespace Th14
 variable {n : Nat}
 structure Ring4 (f : Graph n) (v a b c d : Fin n) : Prop where

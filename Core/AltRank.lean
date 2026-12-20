@@ -1,5 +1,9 @@
+module
+
 -- Adapted from the Apache-2.0 order-71 library. See NOTICE.
-import Core.AltRows
+public import Core.AltRows
+
+@[expose] public section
 
 /-!
 For a minimal obstruction with four alternately coloured spokes, impose one

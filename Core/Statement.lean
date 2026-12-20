@@ -1,5 +1,9 @@
+module
+
 -- Adapted from the Apache-2.0 order-71 library. See NOTICE.
-import Core.Extend
+public import Core.Extend
+
+@[expose] public section
 
 namespace Th14
 variable {numV : Nat}

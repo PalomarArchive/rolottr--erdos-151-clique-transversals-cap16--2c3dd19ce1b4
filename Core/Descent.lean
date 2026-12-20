@@ -1,8 +1,12 @@
+module
+
 -- Adapted from the Apache-2.0 order-71 library. See NOTICE.
-import Core.Block71
-import Core.PairCore
-import Core.Pick71
-import Core.Reserve71
+public import Core.Block71
+public import Core.PairCore
+public import Core.Pick71
+public import Core.Reserve71
+
+@[expose] public section
 
 namespace Th14.Stage71
 theorem endsBound {n : Nat} (P : Marks n) : card (endpoint P) ≤ 2 * P.length := by

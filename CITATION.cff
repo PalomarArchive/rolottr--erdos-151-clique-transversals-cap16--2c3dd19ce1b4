@@ -7,8 +7,9 @@ date-released: "2026-12-20"
 license: "Apache-2.0"
 repository-code: "https://github.com/rolottr/erdos-151-clique-transversals-cap16"
 authors:
-  - given-names: "Roland"
-    family-names: "Toth"
+  - given-names: "Nicolas Fernando"
+    family-names: "Martini"
+    email: "nmartini.dev@gmail.com"
     alias: "rolottr"
 abstract: >-
   Lean 4 kernel-verified conditional clique-transversal bounds for finite simple

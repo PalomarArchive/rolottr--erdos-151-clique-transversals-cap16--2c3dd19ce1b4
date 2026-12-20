@@ -1,5 +1,10 @@
+module
+
 -- Adapted from the Apache-2.0 order-71 library. See NOTICE.
-import Core.NewBasic
+public import Core.NewBasic
+
+@[expose] public section
+
 namespace Th14
 variable {numV : Nat}
 variable {A B : (Fin numV → Prop)} {x y z w : (Fin numV)}

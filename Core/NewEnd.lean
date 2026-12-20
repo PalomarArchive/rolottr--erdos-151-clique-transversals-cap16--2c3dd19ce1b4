@@ -1,7 +1,11 @@
+module
+
 -- Adapted from the Apache-2.0 order-71 library. See NOTICE.
-import Core.NewRank
-import Core.NewCore
-import Core.NewLinks
+public import Core.NewRank
+public import Core.NewCore
+public import Core.NewLinks
+
+@[expose] public section
 
 namespace Th14
 variable {n : Nat}

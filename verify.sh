@@ -17,7 +17,7 @@ if [ ! -d ".lake/packages/mathlib/.lake/build" ]; then
   lake exe cache get || echo "(cache fetch unavailable; building from source)"
 fi
 
-echo "== running Lean 4 build, leanchecker kernel replay (57 modules), and 23-theorem axiom audit (gate.sh)"
+echo "== running Lean 4 build, leanchecker kernel replay (57 Core modules and Solution), and 28-theorem axiom audit (gate.sh)"
 bash gate.sh
 
 echo "== running negative proof-sensitivity mutation controls (negative.py)"

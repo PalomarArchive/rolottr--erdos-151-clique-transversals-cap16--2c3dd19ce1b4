@@ -1,6 +1,10 @@
+module
+
 -- Adapted from the Apache-2.0 order-71 library. See NOTICE.
-import Core.SupTypes
-import Core.Leaf71Core
+public import Core.SupTypes
+public import Core.Leaf71Core
+
+@[expose] public section
 
 /-!
 The choice at a single leaf. We use only four candidates in the difficult

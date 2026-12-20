@@ -1,5 +1,10 @@
+module
+
 -- Adapted from the Apache-2.0 order-71 library. See NOTICE.
-import Core.NewEnd
+public import Core.NewEnd
+
+@[expose] public section
+
 namespace Th14
 abbrev Graph (n : Nat) := Fin n → Fin n → Prop
 abbrev SetV (n : Nat) := Fin n → Prop

@@ -1,5 +1,9 @@
+module
+
 -- Adapted from the Apache-2.0 order-71 library. See NOTICE.
-import Core.PairTypes
+public import Core.PairTypes
+
+@[expose] public section
 
 /-!
 Reservations used by the 71-vertex reduction.
@@ -20,7 +24,7 @@ local notation "V" => Fin n
 def Choice (g : Graph n) (X : SetV n) (r b : Nat) :=
   ∃ (T : SetV n) (P : Marks n), sub T X ∧ Block g T P ∧ card T = r ∧ P.length ≤ b
 
-private noncomputable def edge (g : Graph n) (a b : V) : Marks n := by
+noncomputable def edge (g : Graph n) (a b : V) : Marks n := by
   classical
   exact if g a b then [(a,b)] else []
 
@@ -140,7 +144,7 @@ theorem get3 (sg : Sym g) (ig : Irr g) (p : Pool g X c) {a b d : V}
     have e' := sg _ _ e
     simp only [marked,P,List.mem_append,edgeMem]
     unfold A at hi hj
-    grind (splits := 40)
+    grind (branches := 128)
   · simpa only [P,List.length_append,sum3] using budget
 
 theorem get4 (sg : Sym g) (ig : Irr g) (p : Pool g X c) {a b d e : V}

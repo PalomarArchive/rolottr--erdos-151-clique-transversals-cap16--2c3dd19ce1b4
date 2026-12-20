@@ -1,5 +1,9 @@
+module
+
 -- Adapted from the Apache-2.0 order-71 library. See NOTICE.
-import Core.SupPlan
+public import Core.SupPlan
+
+@[expose] public section
 
 namespace Th14.Stage71.Construction
 variable {n : Nat} {g : Graph n} {v x y z : Fin n} {P Q R : SetV n}
@@ -41,12 +45,12 @@ theorem size : card p.vertices = 4 := card4 p.ab p.ac p.ad p.bc p.bd p.cd
 theorem middleIn {w : V} (h : p.middle w) : p.vertices w := by
   unfold middle at h
   unfold vertices
-  grind (splits := 40)
+  grind (branches := 40)
 
 theorem notMiddle {w : V} (h : p.vertices w) (j : ¬p.middle w) : w = p.a ∨ w = p.d := by
   unfold vertices at h
   unfold middle at j
-  grind (splits := 40)
+  grind (branches := 40)
 
 theorem hasA : p.vertices p.a := Or.inl rfl
 theorem hasD : p.vertices p.d := Or.inr (Or.inr (Or.inr rfl))
@@ -56,10 +60,10 @@ theorem first (sg : Sym g) (ig : Irr g) (h : Small g v x p.vertices 6) :
     ∃ B, Small g v x B 7 ∧ ¬B p.c ∧ ∀ i j, B i → B j → g i j → pairEq p.a p.b i j := by
   let B : SetV n := fun i => i=p.a ∨ i=p.b ∨ i=p.d
   have t : card B = 3 := card3 p.ab p.ad p.bd
-  have j : sub B p.vertices := by unfold B sub vertices; grind (splits := 40)
+  have j : sub B p.vertices := by unfold B sub vertices; grind (branches := 40)
   have no : ¬ B p.c := by
     have := p.ac; have := p.bc; have := p.cd
-    unfold B; grind (splits := 40)
+    unfold B; grind (branches := 40)
   refine ⟨B,narrows h j (by rw [p.size,t]; decide) (by decide),no,?_⟩
   have := p.gad
   have := p.gbd
@@ -67,17 +71,17 @@ theorem first (sg : Sym g) (ig : Irr g) (h : Small g v x p.vertices 6) :
   intro i j hi hj e
   have e' := sg _ _ e
   have ne : i ≠ j := by rintro rfl; exact ig i e
-  grind (splits := 40)
+  grind (branches := 40)
 
 /-- After omitting the second vertex, only the last edge remains. -/
 theorem last (sg : Sym g) (ig : Irr g) (h : Small g v x p.vertices 6) :
     ∃ B, Small g v x B 7 ∧ ¬B p.b ∧ ∀ i j, B i → B j → g i j → pairEq p.c p.d i j := by
   let B : SetV n := fun i => i=p.a ∨ i=p.c ∨ i=p.d
   have t : card B = 3 := card3 p.ac p.ad p.cd
-  have j : sub B p.vertices := by unfold B sub vertices; grind (splits := 40)
+  have j : sub B p.vertices := by unfold B sub vertices; grind (branches := 40)
   have no : ¬ B p.b := by
     have := p.ab; have := p.bc; have := p.bd
-    unfold B; grind (splits := 40)
+    unfold B; grind (branches := 40)
   refine ⟨B,narrows h j (by rw [p.size,t]; decide) (by decide),no,?_⟩
   have := p.gac
   have := p.gad
@@ -85,7 +89,7 @@ theorem last (sg : Sym g) (ig : Irr g) (h : Small g v x p.vertices 6) :
   intro i j hi hj e
   have e' := sg _ _ e
   have ne : i ≠ j := by rintro rfl; exact ig i e
-  grind (splits := 40)
+  grind (branches := 40)
 
 theorem skipMiddle (sg : Sym g) (ig : Irr g) (h : Small g v x p.vertices 6)
     {w : V} (hw : p.middle w) :
@@ -105,30 +109,30 @@ theorem skip (sg : Sym g) (ig : Irr g) (h : Small g v x p.vertices 6)
   rcases p.notMiddle hw mid with rfl|rfl
   · let B : SetV n := fun i => i=p.b ∨ i=p.c ∨ i=p.d
     have t : card B = 3 := card3 p.bc p.bd p.cd
-    have j : sub B p.vertices := by unfold B sub vertices; grind (splits := 40)
+    have j : sub B p.vertices := by unfold B sub vertices; grind (branches := 40)
     have no : ¬ B p.a := by
       have := p.ab; have := p.ac; have := p.ad
-      unfold B; grind (splits := 40)
+      unfold B; grind (branches := 40)
     refine ⟨B,narrows h j (by rw [p.size,t]; decide) (by decide),no,p.b,p.c,p.c,p.d,?_⟩
     have := p.gbd
     unfold B pairEq
     intro i j hi hj e
     have e' := sg _ _ e
     have ne : i ≠ j := by rintro rfl; exact ig i e
-    grind (splits := 40)
+    grind (branches := 40)
   · let B : SetV n := fun i => i=p.a ∨ i=p.b ∨ i=p.c
     have t : card B = 3 := card3 p.ab p.ac p.bc
-    have j : sub B p.vertices := by unfold B sub vertices; grind (splits := 40)
+    have j : sub B p.vertices := by unfold B sub vertices; grind (branches := 40)
     have no : ¬ B p.d := by
       have := p.ad; have := p.bd; have := p.cd
-      unfold B; grind (splits := 40)
+      unfold B; grind (branches := 40)
     refine ⟨B,narrows h j (by rw [p.size,t]; decide) (by decide),no,p.a,p.b,p.b,p.c,?_⟩
     have := p.gac
     unfold B pairEq
     intro i j hi hj e
     have e' := sg _ _ e
     have ne : i ≠ j := by rintro rfl; exact ig i e
-    grind (splits := 40)
+    grind (branches := 40)
 
 theorem shrink (sg : Sym g) (ig : Irr g) (h : Small g v x p.vertices 6)
     (w : V) :
@@ -138,17 +142,17 @@ theorem shrink (sg : Sym g) (ig : Irr g) (h : Small g v x p.vertices 6)
       ∃ B, Small g v x B 8 ∧ ¬B w ∧ indep g B := by
     let B : SetV n := fun a => a=i ∨ a=j
     have t : card B = 2 := card2 ne
-    have k : sub B p.vertices := by unfold B sub; grind (splits := 40)
+    have k : sub B p.vertices := by unfold B sub; grind (branches := 40)
     refine ⟨B,narrows h k (by rw [p.size,t]; decide) (by decide),by unfold B; grind,?_⟩
     unfold B indep
     intro a b ha hb e
     have e' := sg _ _ e
     have ne' : a ≠ b := by rintro rfl; exact ig a e
-    grind (splits := 40)
+    grind (branches := 40)
   by_cases wh : w=p.a ∨ w=p.c
   · apply pair p.b p.d p.bd (Or.inr (Or.inl rfl)) p.hasD p.gbd
-    · have := p.ab; have := p.bc; grind (splits := 40)
-    · have := p.ad; have := p.cd; grind (splits := 40)
+    · have := p.ab; have := p.bc; grind (branches := 40)
+    · have := p.ad; have := p.cd; grind (branches := 40)
   · exact pair p.a p.c p.ac p.hasA (Or.inr (Or.inr (Or.inl rfl))) p.gac
       (fun e => wh (Or.inl e)) (fun e => wh (Or.inr e))
 
@@ -165,14 +169,14 @@ theorem away (sg : Sym g) (ig : Irr g) (h : Small g v x p.vertices 6)
     have eq := k _ _ hi hj ij
     have no := mid p.b (Or.inl rfl)
     unfold pairEq at eq
-    grind (splits := 40)
+    grind (branches := 40)
   · obtain ⟨B,b,_,k⟩ := p.last sg ig h
     refine ⟨B,b,p.c,p.d,?_⟩
     intro i j hi hj ij
     have eq := k _ _ hi hj ij
     have no := mid p.c (Or.inr rfl)
     unfold pairEq at eq
-    grind (splits := 40)
+    grind (branches := 40)
 
 end Chain
 end Th14.Stage71.Construction

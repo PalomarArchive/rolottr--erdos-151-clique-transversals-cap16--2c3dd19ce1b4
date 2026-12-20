@@ -1,5 +1,9 @@
+module
+
 -- Adapted from the Apache-2.0 order-71 library. See NOTICE.
-import Core.Residual151
+public import Core.Residual151
+
+@[expose] public section
 
 namespace Casibus.Erdos151.Residual
 
@@ -186,7 +190,7 @@ theorem noFour {v a b c d : Fin n}
   obtain ⟨x,y,z,w,⟨hx,nx⟩,⟨hy,ny⟩,⟨hz,nz⟩,⟨_,nw⟩,ex,ez,zx,zy⟩ :=
     rich (E v) (indN se tri hv)
   have ex' := se _ _ ex
-  exact noEight hs v a b c d x y z (by simp; clear tri; grind (splits := 40)) hv ha hb hc hd hx hy hz
+  exact noEight hs v a b c d x y z (by simp; clear tri; grind (branches := 40)) hv ha hb hc hd hx hy hz
 
 include se irr tri hs rich in
 theorem noWedge {J : Fin n → Prop} (ji : Independent E s J) {p q r : Fin n}
@@ -253,7 +257,7 @@ theorem noTriple {v a b c : Fin n} {J : Fin n → Prop}
     have nt := ot.2
     apply Classical.byContradiction
     intro bad
-    exact noEight hs v a b c x y z t (by simp; clear tri; grind (splits := 40))
+    exact noEight hs v a b c x y z t (by simp; clear tri; grind (branches := 40))
       hv ha hb hc ox.1 oy.1 oz.1 ot.1
   rcases cover _ _ ow oz (se _ _ ez) with wx | wy | wz
   · subst w

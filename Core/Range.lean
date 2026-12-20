@@ -1,4 +1,8 @@
-import Core.Descent
+module
+
+public import Core.Descent
+
+@[expose] public section
 
 /- The core extraction and rank arguments are adaptations of the order-71
    proof (see NOTICE). Here the size is a parameter. -/

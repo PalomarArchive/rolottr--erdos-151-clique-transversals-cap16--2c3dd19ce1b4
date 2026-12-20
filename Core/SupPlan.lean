@@ -1,5 +1,9 @@
+module
+
 -- Adapted from the Apache-2.0 order-71 library. See NOTICE.
-import Core.SupTypes
+public import Core.SupTypes
+
+@[expose] public section
 
 namespace Th14.Stage71.Construction
 variable {n : Nat} {g f : Graph n} {v x y z : Fin n} {P Q R : SetV n}

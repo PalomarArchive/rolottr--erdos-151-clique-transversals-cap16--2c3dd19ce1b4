@@ -1,5 +1,10 @@
+module
+
 -- Adapted from the Apache-2.0 order-71 library. See NOTICE.
-import Core.SupTypes
+public import Core.SupTypes
+
+@[expose] public section
+
 namespace Th14.Stage71
 namespace Adapt
 variable {n : Nat}
@@ -101,7 +106,7 @@ private theorem noTriangle {A B C : Graph n}
     (p : A i j ∨ B i j ∨ C i j) (q : A j k ∨ B j k ∨ C j k)
     (r : A k i ∨ B k i ∨ C k i) : False := by
   unfold Sym at *
-  grind (splits := 40)
+  grind (branches := 40)
 
 private theorem partSym (sg : Sym g) : Sym (part g P) :=
   fun _ _ h => ⟨h.2.1,h.1,sg _ _ h.2.2⟩
@@ -133,7 +138,7 @@ theorem pair211 (sg : Sym g) (kf : K4Free g) (four : FourRule g)
     have eq := qa _ _ qj qk jk
     unfold pairEq at eq
     unfold u at ne
-    grind (splits := 40)
+    grind (branches := 40)
 
 theorem pair220 (sg : Sym g) (kf : K4Free g) (four : FourRule g)
     {x y : V} (p : sub P (g x)) (q : sub Q (g y))

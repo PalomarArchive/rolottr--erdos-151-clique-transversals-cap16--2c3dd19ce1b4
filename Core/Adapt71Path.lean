@@ -1,5 +1,9 @@
+module
+
 -- Adapted from the Apache-2.0 order-71 library. See NOTICE.
-import Core.Adapt71Base
+public import Core.Adapt71Base
+
+@[expose] public section
 
 namespace Th14.Stage71
 namespace Adapt
@@ -22,7 +26,7 @@ private theorem pathEncoding (sg : Sym g) (ig : Irr g) (path : Path4 g P) :
     have ne : i ≠ j := by rintro rfl; exact ig _ ij
     unfold part at w
     unfold pairEq
-    grind (splits := 40)
+    grind (branches := 40)
   refine ⟨[(a,b),(b,c),(c,d)], by simp, Nat.le_of_eq (card4 ab ac ad bc bd cd), ?_, L, ?_, ?_⟩
   · intro i j w
     rcases edges i j w with e|e|e <;> exact pairCover (by simp) e
@@ -50,7 +54,7 @@ private theorem pairOutside (sg : Sym g) (ig : Irr g) (kf : K4Free g)
     have := cov _ _ h
     unfold Labels.Four
     unfold pairEq at this
-    grind (splits := 40)
+    grind (branches := 40)
   refine ⟨L,fun i j hi hj => pr _ _ (subO i hi) (subO j hj),range,?_⟩
   intro i j e
   rcases cov _ _ e with (⟨rfl,rfl⟩|⟨rfl,rfl⟩)|(⟨rfl,rfl⟩|⟨rfl,rfl⟩)
@@ -120,9 +124,9 @@ theorem pair311 (sg : Sym g) (ig : Irr g) (kf : K4Free g) (path : Path4 g P)
     simp only [List.mem_append]
     rcases h with p | s
     · have w := cp i j p
-      unfold marked at w; grind (splits := 40)
+      unfold marked at w; grind (branches := 40)
     · have w := co' i j s
-      unfold marked at w; grind (splits := 40)
+      unfold marked at w; grind (branches := 40)
   intro U
   obtain ⟨L,len,valid,ok⟩ := realize sg cover U
   have incl : sub (endpoint L) (fun i => P i ∨ O i) := by
@@ -139,7 +143,7 @@ theorem pair311 (sg : Sym g) (ig : Irr g) (kf : K4Free g) (path : Path4 g P)
   have neq (i j : V) : A i ≠ B j := by
     have := rangeA i
     have := rangeB j
-    grind (splits := 40)
+    grind (branches := 40)
   have proper : Labels.Proper g (endpoint L) c := by
     intro i j hi hj ij
     by_cases pi : P i

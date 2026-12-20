@@ -1,5 +1,10 @@
+module
+
 -- Adapted from the Apache-2.0 order-71 library. See NOTICE.
-import Core.Main151
+public import Core.Main151
+
+@[expose] public section
+
 namespace Th14
 variable {n k : Nat}
 

@@ -1,5 +1,9 @@
-import Core.Range
-import Core.Supply71
+module
+
+public import Core.Range
+public import Core.Supply71
+
+@[expose] public section
 
 namespace Th14.Stage71
 variable {n r s k : Nat}

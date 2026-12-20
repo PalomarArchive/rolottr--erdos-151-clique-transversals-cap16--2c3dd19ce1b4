@@ -1,5 +1,9 @@
+module
+
 -- Adapted from the Apache-2.0 order-71 library. See NOTICE.
-import Core.Stage71
+public import Core.Stage71
+
+@[expose] public section
 
 /-!
 For four marked edges we use the pentagon colouring on the marked endpoints.

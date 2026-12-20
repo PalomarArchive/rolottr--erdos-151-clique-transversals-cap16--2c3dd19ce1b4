@@ -1,8 +1,18 @@
 # Conditional Cap-15 and Cap-16 Clique-Transversal Bounds for $K_4$-Free Graphs (Erdős Problem #151)
 
+**Nicolas Fernando Martini** · [nmartini.dev@gmail.com](mailto:nmartini.dev@gmail.com)
+
 **Version 0.1.0.** [Erdős Problem #151](https://www.erdosproblems.com/151) (Erdős–Gallai–Tuza; `FormalConjectures/ErdosProblems/151.lean`) asks whether every finite simple graph $G$ on $n$ vertices has clique transversal number $\tau(G) \le n - H(n)$, where $\tau(G)$ is the minimum number of vertices meeting every inclusion-maximal clique of size at least $2$, and $H(n)$ is the largest integer $k$ such that every triangle-free graph on $n$ vertices contains an independent set of size $k$. Both the **order-70 case** and the **full Erdős #151 conjecture** remain **open**.
 
-This repository provides a **Lean 4 kernel-verified conditional partial result** (57 Lean modules, 23 out-of-band axiom-audited theorems, standard axioms `propext`, `Classical.choice`, `Quot.sound` only, zero `sorry` / `admit` / `native_decide` / custom axioms) establishing cap-15 and cap-16 clique-transversal bounds for all finite simple **$K_4$-free** graphs, extending the order-71 / cap-14 Lean 4 library of Carlos Ibáñez Sánchez (*Casibus Perplexis*, v4.0.0, Apache-2.0, DOI [`10.5281/zenodo.25332928`](https://doi.org/10.5281/zenodo.25332928)).
+We prove conditional cap-15 and cap-16 bounds for finite simple **$K_4$-free** graphs in Lean 4, extending the order-71 / cap-14 Lean 4 library of Carlos Ibáñez Sánchez (*Casibus Perplexis*, v4.0.0, Apache-2.0, DOI [`10.5281/zenodo.25332928`](https://doi.org/10.5281/zenodo.25332928)).
+
+## Palomar comparison
+
+[`Challenge.lean`](Challenge.lean) imports only Mathlib and states the five conditional results below in the `Erdos151` namespace. Its five `sorry` placeholders are confined to these statements. [`Solution.lean`](Solution.lean) imports `Core.UpstreamCheck` and applies the corresponding `OrderBounds` theorems. Build both modules with `lake build Challenge Solution`. [`comparator.json`](comparator.json) lists the five declarations to compare and the three permitted axioms.
+
+The proof code in `Core/` and `Solution.lean` uses no `sorry`, `admit`, `native_decide` or custom axioms. The verification script replays all 57 Core modules and Solution, then audits 28 theorem declarations for dependencies outside `propext`, `Classical.choice` and `Quot.sound`.
+
+The definitions of [`H`](https://github.com/google-deepmind/formal-conjectures/blob/ecc6eb8fff91580c0a16ad135adae1d1323b2c35/FormalConjectures/ErdosProblems/151.lean) and [the three clique-transversal notions](https://github.com/google-deepmind/formal-conjectures/blob/ecc6eb8fff91580c0a16ad135adae1d1323b2c35/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Clique.lean) in Challenge match the pinned Formal Conjectures definitions by textual comparison.
 
 ## Verified Lean 4 Results (`Core/UpstreamCheck.lean`)
 
@@ -77,9 +87,9 @@ A release-day search on 20 December 2026 across GitHub, arXiv, Zenodo, Palomar, 
 
 ## Reproducing Verification
 
-**Toolchain:** Lean `v4.34.1` (`lean-toolchain`), Mathlib at `d13f23b723b8a846827a245b89c10fc7d3f11612` (`lake-manifest.json`), and Python 3.10+ (standard library only).
+**Toolchain:** Lean `v4.37.0` (`lean-toolchain`), Mathlib at `b19a33db3379b26e9dd8e640ee93c4f0548fca0a` (`lake-manifest.json`), and Python 3.10+ (standard library only).
 
-Run the complete verification pipeline (Python checks, Mathlib cache fetch if needed, Lean build + `leanchecker` kernel replay of all 57 modules + 23-theorem out-of-band axiom audit, and 4/4 negative proof-sensitivity mutation controls):
+Run the complete verification pipeline (Python checks, Mathlib cache fetch if needed, Lean build + `leanchecker` kernel replay of all 57 Core modules and Solution + 28-theorem out-of-band axiom audit, and 4/4 negative proof-sensitivity mutation controls):
 
 ```sh
 bash verify.sh
@@ -92,7 +102,7 @@ python3 -O check.py          # deletion budgets, small graphs (n ≤ 5), and gra
 python3 -O crosscheck.py     # independent complement-graph clique check on graph.g6
 lake exe cache get           # fetch prebuilt Mathlib oleans (skip if .lake/packages is pre-staged)
 export LEAN_NUM_THREADS=1
-bash gate.sh                 # lake build + leanchecker replay + 23-theorem axiom audit
+bash gate.sh                 # lake build + leanchecker replay + 28-theorem axiom audit
 python3 negative.py          # 4/4 mutation controls (Range 85→84, Boost 97→96, Descent +8→+9, UpstreamCheck ≤15→≤16)
 ```
 
@@ -100,4 +110,4 @@ python3 negative.py          # 4/4 mutation controls (Range 85→84, Boost 97→
 
 ## License & Citation
 
-Licensed under the **Apache License, Version 2.0** (see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE)). Citation metadata is provided in [`CITATION.cff`](CITATION.cff), and a draft registry descriptor (for human review) is provided in [`palomar/formalization.yaml`](palomar/formalization.yaml).
+Licensed under the **Apache License, Version 2.0** (see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE)). Citation metadata is provided in [`CITATION.cff`](CITATION.cff), and the registry metadata is in [`formalization.yaml`](formalization.yaml).

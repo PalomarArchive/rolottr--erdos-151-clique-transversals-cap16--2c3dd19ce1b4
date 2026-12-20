@@ -1,6 +1,10 @@
+module
+
 -- Adapted from the Apache-2.0 order-71 library. See NOTICE.
-import Core.Shared
-import Core.NoCycle
+public import Core.Shared
+public import Core.NoCycle
+
+@[expose] public section
 
 /-!
 Reservations at one leaf of a three-leaf star.

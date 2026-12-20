@@ -1,5 +1,9 @@
+module
+
 -- Adapted from the Apache-2.0 order-71 library. See NOTICE.
-import Core.SupChain
+public import Core.SupChain
+
+@[expose] public section
 
 namespace Th14.Stage71.Construction
 variable {n : Nat} {g : Graph n} {v x y z : Fin n} {p q r : Chain g}

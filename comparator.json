@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos151.fifteen",
+    "Erdos151.sixteen",
+    "Erdos151.guaranteeFifteen",
+    "Erdos151.guaranteeSixteen",
+    "Erdos151.transfer"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,5 +1,9 @@
+module
+
 -- Adapted from the Apache-2.0 order-71 library. See NOTICE.
-import Core.NewColor
+public import Core.NewColor
+
+@[expose] public section
 
 /-!
 Select an edge-minimal obstruction on the original vertex set.  Isolated
